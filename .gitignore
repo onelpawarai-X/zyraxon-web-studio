@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.zyraxon/
+.DS_Store
