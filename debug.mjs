@@ -1,0 +1,15 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+const errs = [];
+page.on("console", (m) => errs.push(`[${m.type()}] ${m.text()}`));
+page.on("pageerror", (e) => errs.push(`[pageerror] ${e.message}`));
+page.on("requestfailed", (r) => errs.push(`[failed] ${r.url()} ${r.failure()?.errorText}`));
+const res = await page.goto("https://onelpawarai-x.github.io/zyraxon-web-studio/", { waitUntil: "load", timeout: 60000 });
+await page.waitForTimeout(3000);
+console.log("status", res.status());
+console.log("appHTMLlen", await page.evaluate(() => document.querySelector("#app")?.innerHTML.length ?? -1));
+console.log("h1", await page.evaluate(() => document.querySelector("h1")?.textContent ?? "NONE"));
+console.log("errors", errs.slice(0, 12));
+await page.screenshot({ path: "shots/debug.png" });
+await browser.close();
