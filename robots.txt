@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://onelpawarai-x.github.io/zyraxon-web-studio/sitemap.xml
