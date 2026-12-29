@@ -282,7 +282,7 @@ const html = /* html */ `
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© ${new Date().getFullYear()} ZYRAXON Studio. All rights reserved.</span>
+        <span>© ${new Date().getFullYear()} ZYRAXON AI Ltd., Bangladesh. All rights reserved.</span>
         <span>Built with React, TypeScript and too much attention to spacing.</span>
       </div>
     </div>
